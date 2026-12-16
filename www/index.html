@@ -93,5 +93,5 @@ document.querySelectorAll('#ab i').forEach(b=>{const k=+b.dataset.k;
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);btn|=1<<k;b.classList.add('p');tx()};
  b.onpointerup=b.onpointercancel=()=>{btn&=~(1<<k);b.classList.remove('p');tx()}});
 $('sw').onclick=()=>$('pad').classList.toggle('L');
-apply();setTimeout(()=>go(localStorage.l?'role':'lang'),3400);
+apply();function skip(){if($('intro').classList.contains('on'))go(localStorage.l?'role':'lang')}setTimeout(skip,3400);$('intro').onclick=skip;
 </script></body></html>
