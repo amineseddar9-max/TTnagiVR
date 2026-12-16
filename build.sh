@@ -1,4 +1,5 @@
 set -e
+sudo apt-get install -y imagemagick
 PAD_MB=60   # filler so the APK is ~60-70 MB. Set 0 for a small APK.
 npm install
 npx cap add android
