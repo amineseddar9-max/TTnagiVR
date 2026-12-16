@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>TTnagi VR Link</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
+input{user-select:text}
+html,body{margin:0;height:100%;background:#050b1a;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:-50%;background:radial-gradient(circle at 30% 30%,#0a84ff66,transparent 40%),radial-gradient(circle at 70% 70%,#ff950044,transparent 40%);animation:bg 14s linear infinite}
+@keyframes bg{to{transform:rotate(360deg)}}
+.s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transform:translateY(24px) scale(.97);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1);text-align:center;padding:0 6vw}
+.s.on{opacity:1;pointer-events:auto;transform:none}
+h2{margin:0 0 6px;font-size:26px}p{margin:0;opacity:.85;max-width:560px}
+.b{padding:12px 28px;border:0;border-radius:16px;font-size:18px;color:#fff;background:linear-gradient(135deg,#0a84ff,#0050c8);transition:transform .15s;min-width:260px;box-shadow:0 6px 20px #0a84ff55}
+.b:active{transform:scale(.93)}.o{background:linear-gradient(135deg,#ff9500,#e05a00);box-shadow:0 6px 20px #ff950055}.g{background:#ffffff22;box-shadow:none;min-width:0}
+.b small{display:block;opacity:.85;font-size:12px;margin-top:2px}
+input{padding:12px;border-radius:14px;border:2px solid #0a84ff;background:#0b1630;color:#fff;font-size:22px;text-align:center;width:260px}
+.ip{font-size:44px;font-weight:700;color:#ff9500;letter-spacing:2px;animation:pl 2s infinite}@keyframes pl{50%{transform:scale(1.06)}}
+#lg{width:130px;height:130px;border-radius:50%;object-fit:cover;animation:pop 1.2s cubic-bezier(.2,1.4,.3,1) both;box-shadow:0 0 40px #0a84ffaa}
+@keyframes pop{from{transform:scale(0) rotate(-180deg);opacity:0}}
+#nm{margin:0;font-size:38px;animation:sp 1.6s .5s both}@keyframes sp{from{letter-spacing:30px;opacity:0}to{letter-spacing:4px}}
+#tk{color:#ff9500;animation:fi 1s 1.4s both}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+#cv{width:100%;height:100%}#rx{padding:0}
+#pad{flex-direction:row;justify-content:space-between;padding:0 7vw;direction:ltr}#pad.L{flex-direction:row-reverse}
+#js,#ab{width:40vh;height:40vh;position:relative}
+#js{border-radius:50%;background:#ffffff14;border:2px solid #ffffff33}
+#kn{position:absolute;left:50%;top:50%;width:40%;height:40%;margin:-20% 0 0 -20%;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#0050c8);box-shadow:0 0 20px #0a84ff}
+#ab i{position:absolute;width:32%;height:32%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold 5vh sans-serif;transition:transform .1s,filter .1s}
+#ab i.p{transform:scale(.85);filter:brightness(1.5)}
+[data-k="0"]{background:#2ecc40;bottom:0;left:34%}[data-k="1"]{background:#e74c3c;right:0;top:34%}[data-k="2"]{background:#0a84ff;left:0;top:34%}[data-k="3"]{background:#f1c40f;top:0;left:34%}
+#sw{position:absolute;top:2vh;left:50%;transform:translateX(-50%);min-width:0;padding:8px 18px;font-size:14px}
+#stt{position:absolute;bottom:2vh;left:0;right:0;opacity:.7}
+</style></head><body>
+<div id="intro" class="s on"><img id="lg" src="me.jpg"><h1 id="nm">TTnagi</h1><p id="tk">TikTok • Justme...</p></div>
+<div id="lang" class="s"><h2 data-i="pick"></h2><button class="b" onclick="setL('en')">English</button><button class="b o" onclick="setL('ar')">العربية</button><button class="b" onclick="setL('pt')">Português (BR)</button></div>
+<div id="role" class="s"><h2 data-i="role"></h2>
+<button class="b" onclick="role='rx';go('mode')"><b data-i="rx"></b><small data-i="rxd"></small></button>
+<button class="b o" onclick="role='ct';go('mode')"><b data-i="ct"></b><small data-i="ctd"></small></button>
+<button class="b g" onclick="go('lang')">🌐</button></div>
+<div id="mode" class="s"><h2 data-i="mode"></h2>
+<button class="b" onclick="pickMode('bt')"><b data-i="bt"></b><small data-i="btd"></small></button>
+<button class="b o" onclick="pickMode('ip')"><b data-i="ip"></b><small data-i="ipd"></small></button>
+<button class="b g" onclick="go('role')" data-i="back"></button></div>
+<div id="conn" class="s"><h2 id="ch"></h2><p id="cp"></p><div id="cx"></div><button class="b g" onclick="go('mode')" data-i="back"></button></div>
+<div id="rx" class="s"><canvas id="cv"></canvas></div>
+<div id="pad" class="s"><div id="js"><i id="kn"></i></div><button id="sw" class="b g" data-i="swap"></button>
+<div id="ab"><i data-k="3">Y</i><i data-k="0">A</i><i data-k="2">X</i><i data-k="1">B</i></div><div id="stt"></div></div>
+<script>
+const $=i=>document.getElementById(i),Link=Capacitor.registerPlugin('Link');
+const T={
+en:{pick:"Choose language",role:"What is this phone?",rx:"Receiver",rxd:"The phone inside the VR box",ct:"Controller",ctd:"The phone with the buttons",mode:"Connection mode",bt:"Bluetooth",btd:"This phone becomes a Bluetooth gamepad",ip:"IP mode",ipd:"Same Wi-Fi, no lag",back:"Back",go:"Connect",start:"Start",swap:"Swap hand",waiting:"Waiting for the controller...",ok:"Connected!",fail:"Not connected",nets:"Put both phones on the same Wi-Fi (or one phone's hotspot).",btsteps:"Tap Start, then open Bluetooth settings on the VR phone and pair with “TTnagi Pad”.",btrx:"Start Bluetooth mode on the controller first, then open Bluetooth settings on this phone and pair with “TTnagi Pad”.",hidfail:"This phone doesn't support Bluetooth gamepad mode. Use IP mode."},
+ar:{pick:"اختر اللغة",role:"ما هو هذا الهاتف؟",rx:"المستقبِل",rxd:"الهاتف داخل نظارة VR",ct:"وحدة التحكم",ctd:"الهاتف الذي فيه الأزرار",mode:"طريقة الاتصال",bt:"بلوتوث",btd:"يتحول هذا الهاتف إلى يد تحكم بلوتوث",ip:"وضع IP",ipd:"نفس الواي فاي بدون تأخير",back:"رجوع",go:"اتصال",start:"ابدأ",swap:"تبديل اليد",waiting:"بانتظار وحدة التحكم...",ok:"تم الاتصال!",fail:"غير متصل",nets:"ضع الهاتفين على نفس شبكة الواي فاي (أو نقطة اتصال أحدهما).",btsteps:"اضغط ابدأ، ثم افتح إعدادات البلوتوث في هاتف النظارة واقترن بـ «TTnagi Pad».",btrx:"شغّل وضع البلوتوث في هاتف التحكم أولاً، ثم افتح إعدادات البلوتوث في هذا الهاتف واقترن بـ «TTnagi Pad».",hidfail:"هذا الهاتف لا يدعم وضع يد التحكم بالبلوتوث. استخدم وضع IP."},
+pt:{pick:"Escolha o idioma",role:"O que é este celular?",rx:"Receptor",rxd:"O celular dentro do óculos VR",ct:"Controle",ctd:"O celular com os botões",mode:"Modo de conexão",bt:"Bluetooth",btd:"Este celular vira um gamepad Bluetooth",ip:"Modo IP",ipd:"Mesmo Wi-Fi, sem lag",back:"Voltar",go:"Conectar",start:"Iniciar",swap:"Trocar mão",waiting:"Aguardando o controle...",ok:"Conectado!",fail:"Desconectado",nets:"Coloque os dois celulares no mesmo Wi-Fi (ou no hotspot de um deles).",btsteps:"Toque em Iniciar, depois abra o Bluetooth do celular do VR e pareie com “TTnagi Pad”.",btrx:"Inicie o modo Bluetooth no controle primeiro, depois abra o Bluetooth deste celular e pareie com “TTnagi Pad”.",hidfail:"Este celular não suporta o modo gamepad Bluetooth. Use o modo IP."}};
+let l=localStorage.l||'en',role,mode,tip,btn=0,jx=0,jy=0,okcb,run,st=[0,0,0];
+const q=()=>T[l];
+function apply(){document.documentElement.dir=l=='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=q()[e.dataset.i])}
+function go(id){document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==id));if(id=='rx'){fit();if(!run){run=1;draw()}}}
+function setL(x){l=x;localStorage.l=x;apply();go('role')}
+function pickMode(m){mode=m;showConn();go('conn')}
+async function showConn(){
+ const cp=$('cp'),cx=$('cx');cx.innerHTML='';$('ch').textContent=q()[mode];
+ if(mode=='bt'){cp.textContent=role=='rx'?q().btrx:q().btsteps;if(role=='ct')cx.innerHTML='<button class="b o" onclick="btGo()">'+q().start+'</button>'}
+ else{cp.textContent=q().nets;
+  if(role=='rx'){cx.innerHTML='<div class="ip">...</div><p>'+q().waiting+'</p>';Link.listen({port:7777});const r=await Link.ip();cx.firstChild.textContent=r.ip||'?'}
+  else cx.innerHTML='<input id="ipin" inputmode="decimal" placeholder="192.168.x.x"><br><br><button class="b o" onclick="ipGo()">'+q().go+'</button><p id="er"></p>'}}
+function openPad(t){$('stt').textContent=t;go('pad')}
+function btGo(){Link.hidStart().then(()=>openPad(q().fail)).catch(()=>$('cp').textContent=q().hidfail)}
+function ipGo(){tip=$('ipin').value.trim();$('er').textContent='...';okcb=()=>openPad(q().ok);Link.send({ip:tip,port:7777,d:'hi'});setTimeout(()=>{if(okcb)$('er').textContent=q().fail},3000)}
+Link.addListener('msg',e=>{const d=e.d;
+ if(role=='rx'){if(d=='hi'){Link.send({d:'ok'});go('rx')}else st=d.split('|').map(Number)}
+ else if(d=='ok'&&okcb){const f=okcb;okcb=null;f()}});
+Link.addListener('hid',e=>$('stt').textContent=e.s==2?q().ok:q().fail);
+/* receiver: split-screen VR test scene */
+const cv=$('cv'),x=cv.getContext('2d');
+function fit(){cv.width=innerWidth;cv.height=innerHeight}
+function draw(){x.fillStyle='#050b1a';x.fillRect(0,0,cv.width,cv.height);
+ const w=cv.width/2,h=cv.height,s=h/400;
+ [0,1].forEach(i=>{x.save();x.beginPath();x.rect(i*w,0,w,h);x.clip();x.translate(i*w+w/2,h/2);
+  const px=st[1]/127*w*.35+(i?-6:6),py=st[2]/127*h*.35;
+  x.strokeStyle='#0a84ff';x.lineWidth=2;x.strokeRect(-w*.45,-h*.4,w*.9,h*.8);
+  x.fillStyle='#ff9500';x.beginPath();x.arc(px,py,18*s,0,7);x.fill();
+  ['A','B','X','Y'].forEach((n,k)=>{x.fillStyle=(st[0]>>k)&1?'#ff9500':'#1c3a66';x.beginPath();x.arc((k-1.5)*60*s,h*.3,22*s,0,7);x.fill();x.fillStyle='#fff';x.font=20*s+'px sans-serif';x.textAlign='center';x.fillText(n,(k-1.5)*60*s,h*.3+7*s)});
+  x.restore()});
+ requestAnimationFrame(draw)}
+/* controller */
+const pk=()=>({ip:tip,port:7777,d:btn+'|'+jx+'|'+jy});
+function tx(){mode=='bt'?Link.hidSend({b:btn,x:jx,y:jy}):Link.send(pk())}
+setInterval(()=>role=='ct'&&mode=='ip'&&$('pad').classList.contains('on')&&Link.send(pk()),50);
+const js=$('js'),kn=$('kn');
+function mv(e){const r=js.getBoundingClientRect(),R=r.width/2;let dx=e.clientX-r.left-R,dy=e.clientY-r.top-R,d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d}
+ kn.style.transform=`translate(${dx}px,${dy}px)`;jx=Math.round(dx/R*127);jy=Math.round(dy/R*127);tx()}
+js.onpointerdown=e=>{js.setPointerCapture(e.pointerId);kn.style.transition='none';mv(e)};
+js.onpointermove=e=>{if(js.hasPointerCapture(e.pointerId))mv(e)};
+js.onpointerup=js.onpointercancel=()=>{kn.style.transition='transform .2s';kn.style.transform='';jx=jy=0;tx()};
+document.querySelectorAll('#ab i').forEach(b=>{const k=+b.dataset.k;
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);btn|=1<<k;b.classList.add('p');tx()};
+ b.onpointerup=b.onpointercancel=()=>{btn&=~(1<<k);b.classList.remove('p');tx()}});
+$('sw').onclick=()=>$('pad').classList.toggle('L');
+apply();setTimeout(()=>go(localStorage.l?'role':'lang'),3400);
+</script></body></html>
